@@ -286,6 +286,7 @@ def test_provenance_records_the_weights_as_plain_values(make_fixations, weights,
         'run': {'n_events': 1},
         'seed': 1,
         'pymovements_version': __version__,
+        'output': 'position',
     }
     assert json.loads(json.dumps(gaze.metadata)) == gaze.metadata
 
