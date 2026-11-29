@@ -101,7 +101,7 @@ def _fit_line_error(x_values: list[float], y_values: list[float]) -> tuple[float
     # merging phase and may be poorly conditioned. The resulting RankWarnings carry no
     # information for the user.
     rank_warning: type[Warning] = getattr(
-        getattr(np, 'exceptions', np), 'RankWarning', RuntimeWarning,
+        getattr(np, 'exceptions', np), 'RankWarning', getattr(np, 'RankWarning', RuntimeWarning),
     )
     with warnings.catch_warnings():
         warnings.simplefilter('ignore', rank_warning)
